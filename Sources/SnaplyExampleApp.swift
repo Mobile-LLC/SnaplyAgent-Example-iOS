@@ -34,8 +34,14 @@ final class SupportModel: ObservableObject {
             onDenied: { [weak self] in self?.say("You declined the request.") },
             onExpired: { [weak self] in self?.say("The request expired.") },
             onError: { [weak self] error in self?.say("Snaply error: \(error.localizedDescription)") },
-            onLiveEnded: { [weak self] _ in self?.say("Live session ended.") }
+            onLiveEnded: { [weak self] _ in self?.say("Live session ended.") },
+            onLiveView: { [weak self] active in self?.say(active ? "Support is watching this screen live." : "Live view ended.") }
         ))
+
+        //    Is support watching or driving the app right now? Ask before anything you would rather not
+        //    show or do meanwhile (SDK 2.56.0 and later; safe from any thread):
+        //
+        //      if Snaply.isLiveViewActive || Snaply.isRemoteControlActive { /* hold it back */ }
 
         // 2. Register. `user` is optional — without it the device stays anonymous and support finds
         //    it by the support code. If they sign in later, call Snaply.identify(id:name:phone:)
