@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Mobile-LLC/SnaplyAgent-SDK-iOS",
       "state" : {
-        "revision" : "f0bcc255c4a1ff7f750f59061e53168e0b8a83f1",
-        "version" : "2.56.1"
+        "revision" : "da4ab773398b7fd4673002671126b333fb1d5ca7",
+        "version" : "2.57.0"
       }
     }
   ],

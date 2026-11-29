@@ -46,7 +46,7 @@ https://github.com/Mobile-LLC/SnaplyAgent-SDK-iOS.git
 or in a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/Mobile-LLC/SnaplyAgent-SDK-iOS.git", from: "2.56.1")
+.package(url: "https://github.com/Mobile-LLC/SnaplyAgent-SDK-iOS.git", from: "2.57.0")
 ```
 
 Then, once at launch:
