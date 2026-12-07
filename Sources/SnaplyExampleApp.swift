@@ -16,8 +16,10 @@ private let snaplyKey = "snap_live_REPLACE_WITH_YOUR_KEY"
 
 @main
 struct SnaplyExampleApp: App {
+    @StateObject private var model = SupportModel()
+
     var body: some Scene {
-        WindowGroup { CheckoutView() }
+        WindowGroup { CheckoutView(model: model) }
     }
 }
 
@@ -25,7 +27,9 @@ struct SnaplyExampleApp: App {
 final class SupportModel: ObservableObject {
     @Published var status = "Connecting…"
 
-    func start() {
+    /// Once, when the app starts. Not from a screen's `onAppear` or `viewWillAppear`: those run again each
+    /// time a full-screen screen over them closes, and a second `configure` ends the session and starts a new one.
+    init() {
         // 1. Listen BEFORE configuring. A support request can arrive as soon as the device
         //    registers, and callbacks attached afterwards would miss it. All of them are optional.
         Snaply.on(SnaplyCallbacks(
@@ -68,7 +72,7 @@ final class SupportModel: ObservableObject {
 }
 
 struct CheckoutView: View {
-    @StateObject private var model = SupportModel()
+    @ObservedObject var model: SupportModel
     @State private var card = "4242 4242 4242 4242"
     @State private var address = "12 Rue des Lilas, Paris"
 
@@ -112,6 +116,5 @@ struct CheckoutView: View {
             Spacer()
         }
         .padding(24)
-        .onAppear { model.start() }
     }
 }
