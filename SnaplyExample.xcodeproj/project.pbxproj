@@ -303,7 +303,7 @@
 			repositoryURL = "https://github.com/Mobile-LLC/SnaplyAgent-SDK-iOS";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.61.1;
+				minimumVersion = 2.62.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
