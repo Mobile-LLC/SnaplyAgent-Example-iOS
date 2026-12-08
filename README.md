@@ -3,8 +3,10 @@
 A complete, runnable integration of the Snaply Agent iOS SDK. Clone it, drop in your key, run it.
 
 The whole integration is in [`Sources/SnaplyExampleApp.swift`](Sources/SnaplyExampleApp.swift) —
-about fifteen lines of it. Everything else on screen is a fake checkout, there so the SDK has
-something realistic to capture.
+the SDK calls are in `SupportModel`, and each button on the screen calls one more part of the SDK:
+support code, live state, sign in (with the place for a server-made identity signature), sign out,
+language, stop, hiding an area from UIKit, and Messages (opened by the SDK, or pushed by the app).
+Everything else on screen is a fake checkout, there so the SDK has something realistic to capture.
 
 ## Run it
 
